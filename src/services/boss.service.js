@@ -1,7 +1,7 @@
 /**
  * boss.service.js
  * Logica del jefe semanal: obtiene (o crea) la run de la semana actual para
- * un usuario y aplica dano al completar misiones. Centralizado para que los
+ * un usuario y aplica daño al completar misiones. Centralizado para que los
  * controladores no dupliquen reglas de negocio.
  */
 
@@ -53,7 +53,7 @@ export const getOrCreateWeeklyRun = async (userId) => {
 };
 
 /**
- * Aplica dano al jefe activo de la semana. Si la vida llega a 0, lo marca
+ * Aplica daño al jefe activo de la semana. Si la vida llega a 0, lo marca
  * como derrotado. Devuelve la run actualizada (o null si no hay run activa).
  */
 export const applyDamage = async (userId, amount) => {
