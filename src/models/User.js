@@ -1,7 +1,7 @@
 /**
  * User.js
  * Modelo de usuario: la entidad de autenticacion de Dailygeon.
- * La contrasena se hashea con bcrypt antes de guardarse (nunca en texto plano).
+ * La contraseña se hashea con bcrypt antes de guardarse (nunca en texto plano).
  * Cada usuario tiene un personaje RPG asociado (relacion 1-1 con Character).
  */
 
@@ -27,10 +27,10 @@ const userSchema = new mongoose.Schema(
       trim: true,
       lowercase: true,
     },
-    /** Contrasena hasheada con bcrypt */
+    /** Contraseña hasheada con bcrypt */
     password: {
       type: String,
-      required: [true, 'La contrasena es obligatoria'],
+      required: [true, 'La contraseña es obligatoria'],
       minlength: 6,
     },
     /** Personaje RPG asociado a este usuario (relacion 1-1) */
@@ -43,7 +43,7 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// Hashea la contrasena solo si es nueva o ha cambiado, antes de guardar
+// Hashea la contraseña solo si es nueva o ha cambiado, antes de guardar
 userSchema.pre('save', async function hashPassword(next) {
   if (!this.isModified('password')) return next();
   const salt = await bcrypt.genSalt(10);
@@ -51,12 +51,12 @@ userSchema.pre('save', async function hashPassword(next) {
   next();
 });
 
-/** Compara una contrasena en texto plano con el hash almacenado */
+/** Compara una contraseña en texto plano con el hash almacenado */
 userSchema.methods.comparePassword = function comparePassword(plain) {
   return bcrypt.compare(plain, this.password);
 };
 
-// Oculta la contrasena al serializar el documento a JSON
+// Oculta la contraseña al serializar el documento a JSON
 userSchema.set('toJSON', {
   transform: (doc, ret) => {
     delete ret.password;

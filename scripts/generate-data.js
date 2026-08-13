@@ -32,7 +32,7 @@ const TASK_TITLES = {
   general: ['Hacer la compra', 'Ordenar el cuarto', 'Llamar a la familia', 'Pagar facturas', 'Regar las plantas'],
 };
 
-/** 10 usuarios base; la contrasena en claro se hashea en el seed */
+/** 10 usuarios base; la contraseña en claro se hashea en el seed */
 const USERS = [
   'aria', 'bran', 'cira', 'dorian', 'elwin',
   'fenna', 'goran', 'hilda', 'ivar', 'jora',
@@ -44,7 +44,7 @@ const USERS = [
 
 /** 8 jefes del catalogo, dificultad creciente */
 const BOSSES = [
-  { slug: 'goblin-procrastinador', name: 'Goblin Procrastinador', maxHP: 300, emoji: '👺', rewardXP: 80, difficultyTier: 1, description: 'Te susurra que lo dejes para manana.' },
+  { slug: 'goblin-procrastinador', name: 'Goblin Procrastinador', maxHP: 300, emoji: '👺', rewardXP: 80, difficultyTier: 1, description: 'Te susurra que lo dejes para mañana.' },
   { slug: 'slime-del-desorden', name: 'Slime del Desorden', maxHP: 450, emoji: '🟢', rewardXP: 100, difficultyTier: 2, description: 'Se expande por cada tarea sin hacer.' },
   { slug: 'espectro-del-cansancio', name: 'Espectro del Cansancio', maxHP: 600, emoji: '👻', rewardXP: 130, difficultyTier: 3, description: 'Drena tu energia al amanecer.' },
   { slug: 'golem-de-la-rutina', name: 'Golem de la Rutina', maxHP: 800, emoji: '🗿', rewardXP: 160, difficultyTier: 4, description: 'Inamovible ante los nuevos habitos.' },

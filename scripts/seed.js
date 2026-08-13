@@ -47,7 +47,7 @@ const seed = async () => {
     BossRun.deleteMany({}),
   ]);
 
-  // 1) Usuarios: create() ejecuta el hook que hashea la contrasena
+  // 1) Usuarios: create() ejecuta el hook que hashea la contraseña
   const usersCsv = readCsv('users');
   const users = await User.create(usersCsv);
   const userByEmail = new Map(users.map((u) => [u.email, u]));

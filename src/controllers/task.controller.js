@@ -78,7 +78,7 @@ export const completeTask = asyncHandler(async (req, res) => {
     levelUp = result.leveledUp ? { levelsGained: result.levelsGained, newLevel: result.newLevel } : null;
   }
 
-  // Aplica dano al jefe semanal (la XP de la mision es el dano)
+  // Aplica daño al jefe semanal (la XP de la mision es el daño)
   const bossResult = await applyDamage(req.userId, task.xpReward);
 
   res.json({
